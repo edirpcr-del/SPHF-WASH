@@ -27,14 +27,14 @@ dash.calc('kpi', {
     const d = SP.droneF(drone, p), t = SP.topoF(topo, p, d), b = SP.bankF(bank, p);
     const cnt = (s) => t.filter((r) => SP.overall(r) === s).length;
     const released = d3.sum(b, (r) => +r.DistrictAmount), vend = d3.sum(b, (r) => +r.VendorAmount), diff = d3.sum(b, (r) => +r.Difference);
-    const instDone = d3.sum(t, (r) => (+r.Inst1Stage === 3) + (+r.Inst2Stage === 3));
+    const instDone = d3.sum(t, (r) => (+r.Inst1Stage > 0) + (+r.Inst2Stage > 0));
     const done = t.filter((r) => r.TopoStatus === 'Done').length;
     const districts = new Set([...b.map((r) => r.District), ...d.map((r) => r.District)]);
     return [{
       TotalVillages: t.length, TopoDone: done, TopoPct: t.length ? done / t.length * 100 : 0,
       VillagesPending: cnt(STAGES[0]), VillagesAtVendor: cnt(STAGES[1]), VillagesInProcess: cnt(STAGES[2]), VillagesProcessed: cnt(STAGES[3]),
       InstProcessed: instDone, InstTotal: t.length * 2, CompletionPct: t.length ? instDone / (t.length * 2) * 100 : 0,
-      InstOutstanding: t.length * 2 - instDone,
+      InstOutstanding: d3.sum(t, (r) => (+r.Inst1Stage === 0) + (+r.Inst2Stage === 0)),
       AwaitingInst2: t.filter((r) => +r.Inst2Stage < 3).length,
       ImmediateAction: t.filter((r) => r.Risk === 'Critical' || r.Risk === 'High').length,
       Critical: t.filter((r) => r.Risk === 'Critical').length,
