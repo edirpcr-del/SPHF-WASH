@@ -20,12 +20,12 @@
       <span class="brand-text"><b>SPHF WASH Project</b><span>HANDS Welfare Foundation</span></span>
     </a>
     <nav class="sp-tabs" role="tablist" aria-label="Dashboard pages">
-      <button class="sp-tab is-on" role="tab" data-tab="executive" type="button">Executive summary</button>
-      <button class="sp-tab" role="tab" data-tab="topography" type="button">Topography</button>
-      <button class="sp-tab" role="tab" data-tab="finance" type="button">Financial</button>
-      <button class="sp-tab" role="tab" data-tab="geographic" type="button">Geographic</button>
-      <button class="sp-tab" role="tab" data-tab="drone" type="button">Drone survey</button>
-      <button class="sp-tab" role="tab" data-tab="risk" type="button">Risk &amp; bottlenecks</button>
+      <button class="sp-tab is-on" role="tab" id="tab-executive" aria-controls="executive" data-tab="executive" type="button">Executive summary</button>
+      <button class="sp-tab" role="tab" id="tab-topography" aria-controls="topography" data-tab="topography" type="button">Topography</button>
+      <button class="sp-tab" role="tab" id="tab-finance" aria-controls="finance" data-tab="finance" type="button">Financial</button>
+      <button class="sp-tab" role="tab" id="tab-geographic" aria-controls="geographic" data-tab="geographic" type="button">Geographic</button>
+      <button class="sp-tab" role="tab" id="tab-drone" aria-controls="drone" data-tab="drone" type="button">Drone survey</button>
+      <button class="sp-tab" role="tab" id="tab-risk" aria-controls="risk" data-tab="risk" type="button">Risk &amp; bottlenecks</button>
     </nav>
     <div class="top-actions">
       <button class="btn" type="button" data-csv="villages">Export villages</button>
@@ -64,7 +64,7 @@
 </section>
 
 <!-- PAGE 1 -->
-<section id="executive" class="sp-section">
+<section id="executive" class="sp-section" role="tabpanel" aria-labelledby="tab-executive">
   <div class="sp-kpis">
     <div class="sp-card sp-kpi c-blue"><div class="lab">Total villages</div><b class="val" data-draw="kv" data-source="kpi" data-field="TotalVillages">â€”</b><div class="sub">Topography tracking sheet</div></div>
     <div class="sp-card sp-kpi c-green"><div class="lab">Topography surveys completed</div><b class="val" data-draw="kv" data-source="kpi" data-field="TopoDone">â€”</b><div class="sub"><span data-draw="kv" data-source="kpi" data-field="TopoPct" data-fmt="pct">â€”</span> of villages</div></div>
@@ -115,7 +115,7 @@
 </section>
 
 <!-- PAGE 2 -->
-<section id="topography" class="sp-section" hidden>
+<section id="topography" class="sp-section" role="tabpanel" aria-labelledby="tab-topography" hidden>
   <div class="sp-cols">
     <div class="sp-card">
       <h2>Village status distribution</h2>
@@ -160,7 +160,7 @@
 </section>
 
 <!-- PAGE 3 -->
-<section id="finance" class="sp-section" hidden>
+<section id="finance" class="sp-section" role="tabpanel" aria-labelledby="tab-finance" hidden>
   <div class="sp-kpis six">
     <div class="sp-card sp-kpi c-blue"><div class="lab">Released to districts</div><b class="val" data-draw="kv" data-source="kpi" data-field="Released" data-fmt="pkr">â€”</b><div class="sub">District amount in bank records</div></div>
     <div class="sp-card sp-kpi"><div class="lab">Total vendor amount</div><b class="val" data-draw="kv" data-source="kpi" data-field="VendorAmount" data-fmt="pkr">â€”</b><div class="sub">Credited to vendor accounts</div></div>
@@ -201,7 +201,7 @@
 </section>
 
 <!-- PAGE 4 -->
-<section id="geographic" class="sp-section" hidden>
+<section id="geographic" class="sp-section" role="tabpanel" aria-labelledby="tab-geographic" hidden>
   <div class="sp-cols">
     <div class="sp-card">
       <h2>Payments across Sindh</h2>
@@ -223,7 +223,7 @@
 </section>
 
 <!-- PAGE 5 -->
-<section id="drone" class="sp-section" hidden>
+<section id="drone" class="sp-section" role="tabpanel" aria-labelledby="tab-drone" hidden>
   <div class="sp-kpis">
     <div class="sp-card sp-kpi"><div class="lab">Total drone villages</div><b class="val" data-draw="kv" data-source="kpi" data-field="DroneVillages">â€”</b><div class="sub"><span data-draw="kv" data-source="kpi" data-field="DroneLinked">â€”</span> matched to topography villages</div></div>
     <div class="sp-card sp-kpi c-blue"><div class="lab">Total drone payment</div><b class="val" data-draw="kv" data-source="kpi" data-field="DronePayment" data-fmt="full">â€”</b><div class="sub">Drone sheet</div></div>
@@ -249,7 +249,7 @@
 </section>
 
 <!-- PAGE 6 -->
-<section id="risk" class="sp-section" hidden>
+<section id="risk" class="sp-section" role="tabpanel" aria-labelledby="tab-risk" hidden>
   <div class="sp-kpis">
     <div class="sp-card sp-kpi c-red"><div class="lab">Critical: both instalments at district</div><b class="val" data-draw="kv" data-source="kpi" data-field="Critical">â€”</b><div class="sub"><span data-draw="kv" data-source="kpi" data-field="ImmediateAction">â€”</span> villages with any instalment at district</div></div>
     <div class="sp-card sp-kpi c-amber"><div class="lab">Awaiting 2nd instalment</div><b class="val" data-draw="kv" data-source="kpi" data-field="AwaitingInst2">â€”</b><div class="sub">2nd instalment not yet at Finance</div></div>

@@ -1,4 +1,4 @@
-// Filter logic and calculated measures (the web equivalent of the Power BI DAX measures)
+﻿// Filter logic and calculated measures (the web equivalent of the Power BI DAX measures)
 const STAGES = ['Pending at District', 'Submitted to Vendor', 'In Process', 'Processed to Finance'];
 window.SP = {
   STAGES,
@@ -149,17 +149,17 @@ dash.calc('insights', {
     const open = funnel.filter((r) => r.Stage !== 'Processed to Finance');
     const bn = [...open].sort((a, b) => b.Instalments - a.Instalments)[0] || {};
     const k = kpi[0] || {};
-    return [{Best: best.District || '—', BestScore: best.Score || 0, BestReleased: best.Released || 0,
+    return [{Best: best.District || 'â€”', BestScore: best.Score || 0, BestReleased: best.Released || 0,
       TopDiffDistrict: dif.Difference > 0 ? dif.District : 'None', TopDiff: dif.Difference || 0,
-      StaleDistrict: stale.District || '—', StaleDays: stale.DaysSinceLast ?? 0,
-      Bottleneck: bn.Stage || '—', BottleneckShare: bn.Share || 0,
+      StaleDistrict: stale.District || 'â€”', StaleDays: stale.DaysSinceLast ?? 0,
+      Bottleneck: bn.Stage || 'â€”', BottleneckShare: bn.Share || 0,
       Completed: k.VillagesProcessed || 0, NotCompleted: (k.TotalVillages || 0) - (k.VillagesProcessed || 0),
       Immediate: k.ImmediateAction || 0, DataCheck: k.DataCheck || 0, Completion: k.CompletionPct || 0,
-      Fastest: SP.hasDistrict ? (([...byDistrict].filter((r) => r.Villages).sort((a, b) => b.InstCompletion - a.InstCompletion)[0]) || {}).District || '—' : '—',
+      Fastest: SP.hasDistrict ? (([...byDistrict].filter((r) => r.Villages).sort((a, b) => b.InstCompletion - a.InstCompletion)[0]) || {}).District || 'â€”' : 'â€”',
       FastestPct: SP.hasDistrict ? (([...byDistrict].filter((r) => r.Villages).sort((a, b) => b.InstCompletion - a.InstCompletion)[0]) || {}).InstCompletion || 0 : 0,
-      Slowest: SP.hasDistrict ? (([...byDistrict].filter((r) => r.Villages).sort((a, b) => a.InstCompletion - b.InstCompletion)[0]) || {}).District || '—' : '—',
+      Slowest: SP.hasDistrict ? (([...byDistrict].filter((r) => r.Villages).sort((a, b) => a.InstCompletion - b.InstCompletion)[0]) || {}).District || 'â€”' : 'â€”',
       SlowestPct: SP.hasDistrict ? (([...byDistrict].filter((r) => r.Villages).sort((a, b) => a.InstCompletion - b.InstCompletion)[0]) || {}).InstCompletion || 0 : 0,
-      MostPending: SP.hasDistrict ? (([...byDistrict].filter((r) => r.VillagesPending).sort((a, b) => b.VillagesPending - a.VillagesPending)[0]) || {}).District || 'None' : '—',
+      MostPending: SP.hasDistrict ? (([...byDistrict].filter((r) => r.VillagesPending).sort((a, b) => b.VillagesPending - a.VillagesPending)[0]) || {}).District || 'None' : 'â€”',
       MostPendingN: SP.hasDistrict ? (([...byDistrict].sort((a, b) => b.VillagesPending - a.VillagesPending)[0]) || {}).VillagesPending || 0 : 0}];
   },
 });
@@ -167,8 +167,7 @@ dash.calc('insights', {
 dash.calc('dq', {
   inputs: ['topo', 'bank'],
   fn: (topo, bank) => {
-    const srs = bank.map((r) => +r.Sr).sort((a, b) => a - b), miss = [];
-    for (let i = srs[0]; i <= srs[srs.length - 1]; i++) if (!srs.includes(i)) miss.push(i);
+    const srs = new Set(bank.map((r) => +r.Sr)); const miss = []; for (let i = Math.min(...srs); i <= Math.max(...srs); i++) if (!srs.has(i)) miss.push(i);
     return [{Warnings: dash.data('warnings').data.length, MalformedTID: bank.filter((r) => r.TIDQuality !== 'Valid').length, MissingSerials: miss.join(', ') || 'None',
       NoDistrict: topo.filter((r) => r.District === 'Not recorded').length, VarianceTransfers: bank.filter((r) => +r.Difference > 0).length}];
   },
