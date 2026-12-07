@@ -1,0 +1,324 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPHF WASH Project â€” Survey Dashboard | HANDS</title>
+<meta name="description" content="Topography and drone survey progress, instalment workflow, vendor payments and risks for the SPHF WASH Project implemented by HANDS Welfare Foundation.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B4F8A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230B4F8A'/%3E%3Cstop offset='.6' stop-color='%230F8B8D'/%3E%3Cstop offset='1' stop-color='%232E9E6A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 6c-4 6-7 9.5-7 13a7 7 0 0 0 14 0c0-3.5-3-7-7-13z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#executive" aria-label="SPHF WASH Project dashboard home">
+      <span class="brand-mark" aria-hidden="true">WASH</span>
+      <span class="brand-text"><b>SPHF WASH Project</b><span>HANDS Welfare Foundation</span></span>
+    </a>
+    <nav class="sp-tabs" role="tablist" aria-label="Dashboard pages">
+      <button class="sp-tab is-on" role="tab" data-tab="executive" type="button">Executive summary</button>
+      <button class="sp-tab" role="tab" data-tab="topography" type="button">Topography</button>
+      <button class="sp-tab" role="tab" data-tab="finance" type="button">Financial</button>
+      <button class="sp-tab" role="tab" data-tab="geographic" type="button">Geographic</button>
+      <button class="sp-tab" role="tab" data-tab="drone" type="button">Drone survey</button>
+      <button class="sp-tab" role="tab" data-tab="risk" type="button">Risk &amp; bottlenecks</button>
+    </nav>
+    <div class="top-actions">
+      <button class="btn" type="button" data-csv="villages">Export villages</button>
+      <button class="btn primary" type="button" data-print>Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="sp" id="main">
+<section class="sp-hero" aria-label="Project">
+  <div>
+    <div class="sp-brand">HANDS Welfare Foundation Â· Sindh People's Housing for Flood Affectees (SPHF)</div>
+    <h1>SPHF WASH Project â€” Topography &amp; Drone Survey Dashboard</h1>
+    <p>Survey completion, instalment workflow, vendor payments and risks for the Project Director, CEO HANDS, SPHF management and World Bank / ADB review missions.</p>
+  </div>
+  <div class="sp-badges"><span class="sp-badge">Implementing partner: HANDS</span><span class="sp-badge">Programme: SPHF WASH Project</span><span class="sp-badge" data-asof-badge>Live from Excel</span><span class="sp-badge">Currency: PKR</span></div>
+</section>
+
+<p class="load-status is-loading" id="load-status" role="status">Loading the latest data from the Excel workbookâ€¦</p>
+
+<p class="sp-lede">All <b data-draw="kv" data-source="kpi" data-field="TopoDone">â€”</b> villages have completed topography survey, but only <b data-draw="kv" data-source="kpi" data-field="InstProcessed">â€”</b> of <b data-draw="kv" data-source="kpi" data-field="InstTotal">â€”</b> instalments (<b data-draw="kv" data-source="kpi" data-field="CompletionPct" data-fmt="pct">â€”</b>) have reached Finance; <b data-draw="kv" data-source="kpi" data-field="Released" data-fmt="pkr">â€”</b> has been released across <b data-draw="kv" data-source="kpi" data-field="Districts">â€”</b> districts.</p>
+
+<section class="sp-card sp-filterbar" id="filters" aria-label="Filters">
+  <div class="sp-filters">
+    <label>District<select class="dash-select" data-draw="f-district" data-param="district" aria-label="District"></select></label>
+    <label>Vendor<select class="dash-select" data-draw="f-vendor" data-param="vendor" aria-label="Vendor"></select></label>
+    <label>Payment month<select class="dash-select" data-draw="f-month" data-param="month" aria-label="Payment month"></select></label>
+    <label>Survey type<select class="dash-select" data-param="survey" aria-label="Survey type"><option value="">All surveys</option><option value="Topography">Topography</option><option value="Drone">Drone (linked villages)</option></select></label>
+    <label>Village stage<select class="dash-select" data-param="stage" aria-label="Village stage"><option value="">All stages</option><option>Pending at District</option><option>Submitted to Vendor</option><option>In Process</option><option>Processed to Finance</option></select></label>
+    <label>Instalment status<select class="dash-select" data-param="inst" aria-label="Instalment status"><option value="">Any instalment</option><option>Pending at District</option><option>Submitted to Vendor</option><option>In Process</option><option>Processed to Finance</option></select></label>
+    <label>Risk class<select class="dash-select" data-param="risk" aria-label="Risk class"><option value="">All risk classes</option><option>Critical</option><option>High</option><option>Data check</option><option>Medium</option><option>Complete</option></select></label>
+    <label>Village<input class="sp-search" type="search" data-param="q" placeholder="Search villageâ€¦" aria-label="Search village"></label>
+  </div>
+  <div class="sp-activebar" data-draw="active"></div>
+  <p class="sp-note">District, vendor and month filter the bank and drone records. Village-level visuals respond to the district, stage, instalment, risk, survey-type and village filters. Filters are kept in the page address, so a filtered view can be shared as a link.</p>
+</section>
+
+<!-- PAGE 1 -->
+<section id="executive" class="sp-section">
+  <div class="sp-kpis">
+    <div class="sp-card sp-kpi c-blue"><div class="lab">Total villages</div><b class="val" data-draw="kv" data-source="kpi" data-field="TotalVillages">â€”</b><div class="sub">Topography tracking sheet</div></div>
+    <div class="sp-card sp-kpi c-green"><div class="lab">Topography surveys completed</div><b class="val" data-draw="kv" data-source="kpi" data-field="TopoDone">â€”</b><div class="sub"><span data-draw="kv" data-source="kpi" data-field="TopoPct" data-fmt="pct">â€”</span> of villages</div></div>
+    <div class="sp-card sp-kpi c-red"><div class="lab">Villages pending at district</div><b class="val" data-draw="kv" data-source="kpi" data-field="VillagesPending">â€”</b><div class="sub">At least one instalment not yet sent to vendor</div></div>
+    <div class="sp-card sp-kpi c-amber"><div class="lab">Villages with vendor</div><b class="val" data-draw="kv" data-source="kpi" data-field="VillagesAtVendor">â€”</b><div class="sub">Lowest stage: submitted to vendor Â· <span data-draw="kv" data-source="kpi" data-field="VillagesInProcess">â€”</span> more in process</div></div>
+    <div class="sp-card sp-kpi c-green"><div class="lab">Villages processed to Finance</div><b class="val" data-draw="kv" data-source="kpi" data-field="VillagesProcessed">â€”</b><div class="sub">Both instalments at Finance</div></div>
+    <div class="sp-card sp-kpi c-blue"><div class="lab">Total payments released</div><b class="val" data-draw="kv" data-source="kpi" data-field="Released" data-fmt="pkr">â€”</b><div class="sub"><span data-draw="kv" data-source="kpi" data-field="Transactions">â€”</span> bank transfers</div></div>
+    <div class="sp-card sp-kpi"><div class="lab">Drone surveys</div><b class="val" data-draw="kv" data-source="kpi" data-field="DroneVillages">â€”</b><div class="sub"><span data-draw="kv" data-source="kpi" data-field="DronePayment" data-fmt="pkr">â€”</span> paid</div></div>
+    <div class="sp-card sp-kpi c-purple"><div class="lab">Districts covered</div><b class="val" data-draw="kv" data-source="kpi" data-field="Districts">â€”</b><div class="sub">With payment or drone records</div></div>
+  </div>
+  <div class="sp-cols">
+    <div class="sp-card">
+      <h2>Progress</h2>
+      <p class="sp-note">Survey completion counts villages marked Done. Instalment completion counts instalments (two per village) that have reached Finance.</p>
+      <div class="sp-gauges">
+        <div><div class="sp-gauge" data-draw="gauge" data-source="kpi" data-field="TopoPct" aria-label="Topography survey completion"></div><div class="cap">Topography survey completion</div></div>
+        <div><div class="sp-gauge" data-draw="gauge" data-source="kpi" data-field="CompletionPct" aria-label="Instalments processed to Finance"></div><div class="cap">Instalments processed to Finance</div></div>
+      </div>
+    </div>
+    <div class="sp-card">
+      <h2>Funding utilisation</h2>
+      <p class="sp-note">Share of the amount Released to districts that was credited to vendors. The workbook holds no approved budget, so utilisation against budget needs that figure added.</p>
+      <div class="sp-gauges"><div><div class="sp-gauge" data-draw="gauge" data-source="kpi" data-field="EfficiencyPct" aria-label="Payment efficiency"></div><div class="cap">Payment efficiency (vendor Ã· released)</div></div></div>
+      <div class="sp-fu"><span>Released to districts</span><b data-draw="kv" data-source="kpi" data-field="Released" data-fmt="full">â€”</b><span>Credited to vendors</span><b data-draw="kv" data-source="kpi" data-field="VendorAmount" data-fmt="full">â€”</b><span>Unreconciled difference</span><b data-draw="kv" data-source="kpi" data-field="Difference" data-fmt="full">â€”</b></div>
+    </div>
+  </div>
+  <div class="sp-cols wide-left">
+    <div class="sp-card">
+      <h2>Monthly payment trend</h2>
+      <p class="sp-note">Amount released per month of bank batch date. Click a point to filter the whole dashboard to that month.</p>
+      <div class="sp-legend"><span><i class="sw blue"></i>Released to districts</span><span><i class="sw teal"></i>Credited to vendor (dashed)</span></div>
+      <div class="sp-chart" data-draw="trend"></div>
+    </div>
+    <div class="sp-card">
+      <h2>Dashboard insights</h2>
+      <ul class="sp-ins">
+        <li><b>Best-performing district:</b> <b data-draw="kv" data-source="insights" data-field="Best" data-fmt="text">â€”</b> (score <span data-draw="kv" data-source="insights" data-field="BestScore" data-fmt="score">â€”</span> of 100, <span data-draw="kv" data-source="insights" data-field="BestReleased" data-fmt="pkr">â€”</span> released; score = 60% payment efficiency + 40% relative amount released).</li>
+        <li><b>District progress:</b> <b data-draw="kv" data-source="insights" data-field="Fastest" data-fmt="text">â€”</b> is furthest ahead (<span data-draw="kv" data-source="insights" data-field="FastestPct" data-fmt="pct">â€”</span> of instalments at Finance); <b data-draw="kv" data-source="insights" data-field="Slowest" data-fmt="text">â€”</b> is furthest behind (<span data-draw="kv" data-source="insights" data-field="SlowestPct" data-fmt="pct">â€”</span>).</li>
+        <li><b>Most villages pending at district:</b> <b data-draw="kv" data-source="insights" data-field="MostPending" data-fmt="text">â€”</b> (<span data-draw="kv" data-source="insights" data-field="MostPendingN">â€”</span> villages).</li>
+        <li><b>Highest unreconciled amount:</b> <b data-draw="kv" data-source="insights" data-field="TopDiffDistrict" data-fmt="text">â€”</b>, <span data-draw="kv" data-source="insights" data-field="TopDiff" data-fmt="full">â€”</span> released but not credited to the vendor.</li>
+        <li><b>Longest gap since last transfer:</b> <b data-draw="kv" data-source="insights" data-field="StaleDistrict" data-fmt="text">â€”</b> (<span data-draw="kv" data-source="insights" data-field="StaleDays" data-fmt="days">â€”</span> as of today).</li>
+        <li><b>Villages requiring immediate action:</b> <b data-draw="kv" data-source="insights" data-field="Immediate">â€”</b> with an instalment stuck at district, plus <b data-draw="kv" data-source="insights" data-field="DataCheck">â€”</b> whose 2nd instalment is recorded ahead of the 1st.</li>
+        <li><b>Completed vs not yet completed:</b> <b data-draw="kv" data-source="insights" data-field="Completed">â€”</b> villages fully processed to Finance; <b data-draw="kv" data-source="insights" data-field="NotCompleted">â€”</b> still open.</li>
+        <li><b>Processing efficiency:</b> <b data-draw="kv" data-source="insights" data-field="Completion" data-fmt="pct">â€”</b> of instalments have reached Finance. The main bottleneck is <b data-draw="kv" data-source="insights" data-field="Bottleneck" data-fmt="text">â€”</b>, holding <span data-draw="kv" data-source="insights" data-field="BottleneckShare" data-fmt="pct">â€”</span> of instalments.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="topography" class="sp-section" hidden>
+  <div class="sp-cols">
+    <div class="sp-card">
+      <h2>Village status distribution</h2>
+      <p class="sp-note">Each village sits at the lower of its two instalment stages. Topography survey status is Done for every village. Click a slice to filter.</p>
+      <div class="sp-chart" data-draw="donut"></div>
+      <ul class="sp-stagelist">
+        <li><i class="sw red"></i>Pending at District<b data-draw="kv" data-source="stage_dist" data-field="Villages" data-where="Stage=Pending at District">â€”</b></li>
+        <li><i class="sw amber"></i>Submitted to Vendor<b data-draw="kv" data-source="stage_dist" data-field="Villages" data-where="Stage=Submitted to Vendor">â€”</b></li>
+        <li><i class="sw orange"></i>In Process<b data-draw="kv" data-source="stage_dist" data-field="Villages" data-where="Stage=In Process">â€”</b></li>
+        <li><i class="sw green"></i>Processed to Finance<b data-draw="kv" data-source="stage_dist" data-field="Villages" data-where="Stage=Processed to Finance">â€”</b></li>
+      </ul>
+    </div>
+    <div class="sp-card">
+      <h2>Payment workflow funnel</h2>
+      <p class="sp-note">Where all instalments (two per village) currently sit. Click a stage to filter villages.</p>
+      <div class="sp-chart" data-draw="funnel"></div>
+      <p class="sp-note"><b>Paid:</b> <span data-draw="kv" data-source="kpi" data-field="Transactions">â€”</span> bank transfers worth <span data-draw="kv" data-source="kpi" data-field="Released" data-fmt="pkr">â€”</span>. Bank records carry no village ID, so the Paid stage cannot be traced to individual villages yet.</p>
+    </div>
+  </div>
+  <div class="sp-card" id="district-progress">
+    <h2>Village progress by district</h2>
+    <p class="sp-note">Villages by their lowest instalment stage, sorted by the share of instalments already at Finance. Click a district to filter.</p>
+    <div class="sp-legend"><span><i class="sw red"></i>Pending at District</span><span><i class="sw amber"></i>Submitted to Vendor</span><span><i class="sw orange"></i>In Process</span><span><i class="sw green"></i>Processed to Finance</span></div>
+    <div class="sp-chart" data-draw="distprogress" style="min-height:120px"></div>
+  </div>
+  <div class="sp-cols wide-left">
+    <div class="sp-card">
+      <div class="sp-flexhead"><h2>Instalment tracking matrix</h2><span class="right"><span class="sp-note"><span data-draw="matrixcount">â€”</span> villages shown</span><button class="btn" type="button" data-csv="villages">CSV</button></span></div>
+      <div class="sp-legend"><span><span class="chip s3">Processed to Finance</span> completed</span><span><span class="chip s2">In Process</span> / <span class="chip s1">Submitted to Vendor</span> in process</span><span><span class="chip s0">Pending at District</span> pending</span></div>
+      <div class="sp-table-wrap">
+        <table class="sp-t">
+          <thead><tr><th>ID</th><th>Village</th><th>District</th><th>First instalment</th><th>Second instalment</th><th>Risk</th></tr></thead>
+          <tbody data-draw="matrix"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="sp-card">
+      <h2>Village drill-through</h2>
+      <div class="sp-detail" data-draw="vdetail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="finance" class="sp-section" hidden>
+  <div class="sp-kpis six">
+    <div class="sp-card sp-kpi c-blue"><div class="lab">Released to districts</div><b class="val" data-draw="kv" data-source="kpi" data-field="Released" data-fmt="pkr">â€”</b><div class="sub">District amount in bank records</div></div>
+    <div class="sp-card sp-kpi"><div class="lab">Total vendor amount</div><b class="val" data-draw="kv" data-source="kpi" data-field="VendorAmount" data-fmt="pkr">â€”</b><div class="sub">Credited to vendor accounts</div></div>
+    <div class="sp-card sp-kpi c-red"><div class="lab">Total difference</div><b class="val" data-draw="kv" data-source="kpi" data-field="Difference" data-fmt="full">â€”</b><div class="sub">Released minus credited</div></div>
+    <div class="sp-card sp-kpi c-purple"><div class="lab">Total transactions</div><b class="val" data-draw="kv" data-source="kpi" data-field="Transactions">â€”</b><div class="sub">Average <span data-draw="kv" data-source="kpi" data-field="AvgTransfer" data-fmt="pkr">â€”</span> per transfer</div></div>
+    <div class="sp-card sp-kpi c-green"><div class="lab">Payment efficiency</div><b class="val" data-draw="kv" data-source="kpi" data-field="EfficiencyPct" data-fmt="pct">â€”</b><div class="sub">Vendor amount Ã· released</div></div>
+    <div class="sp-card sp-kpi c-amber"><div class="lab">Average released per village</div><b class="val" data-draw="kv" data-source="kpi" data-field="AvgPerVillage" data-fmt="pkr">â€”</b><div class="sub">Indicative: payments are not linked to villages</div></div>
+  </div>
+  <div class="sp-cols">
+    <div class="sp-card">
+      <h2>District-wise payments</h2>
+      <p class="sp-note">Click a district to drill through to its payment records below.</p>
+      <div class="sp-legend"><span><i class="sw blue"></i>Released</span><span><i class="sw teal"></i>Credited to vendor</span></div>
+      <div class="sp-chart" data-draw="distbars"></div>
+    </div>
+    <div class="sp-card">
+      <h2>Vendor-wise payments</h2>
+      <p class="sp-note">Treemap of amount released by vendor and district. Click a vendor to filter.</p>
+      <div class="sp-legend"><span><i class="sw navy"></i>Bani Masoom Contractors and Engineers</span><span><i class="sw teal"></i>Annas Mamoon Mughal</span></div>
+      <div class="sp-chart" data-draw="treemap"></div>
+    </div>
+  </div>
+  <div class="sp-card">
+    <h2>Monthly and cumulative payment trend</h2>
+    <div class="sp-legend"><span><i class="sw green"></i>Cumulative released</span><span><i class="sw blue"></i>Released in month (dashed)</span></div>
+    <div class="sp-chart" data-draw="cumtrend"></div>
+  </div>
+  <div class="sp-card">
+    <div class="sp-flexhead"><h2>Payment variance analysis</h2><span class="right"><label class="sp-check"><input type="checkbox" data-param="anom"> Show anomalies only</label><button class="btn" type="button" data-csv="payments">CSV</button></span></div>
+    <p class="sp-note">Rows are highlighted automatically where the vendor received less than the district released; darker rows have a variance of 5% or more. Sorted by largest difference.</p>
+    <div class="sp-table-wrap">
+      <table class="sp-t">
+        <thead><tr><th>Payment</th><th>Date</th><th>District</th><th>Vendor</th><th class="n">District amount</th><th class="n">Vendor amount</th><th class="n">Difference</th><th class="n">Variance</th><th>Transaction ID</th><th>Flag</th></tr></thead>
+        <tbody data-draw="paytable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section id="geographic" class="sp-section" hidden>
+  <div class="sp-cols">
+    <div class="sp-card">
+      <h2>Payments across Sindh</h2>
+      <p class="sp-note">Bubbles sit at district headquarters; size is proportional to amount released. The provincial outline is schematic. Click a bubble to filter.</p>
+      <div class="sp-legend"><span><i class="sw blue"></i>Amount released (bubble size)</span><span><i class="sw ring"></i>Variance between released and credited</span></div>
+      <div class="sp-chart tall" data-draw="map"></div>
+    </div>
+    <div class="sp-card">
+      <h2>District summary</h2>
+      <p class="sp-note">Village counts and instalment progress come from the District column in the Topography sheet; payments from Bank Records.</p>
+      <div class="sp-table-wrap">
+        <table class="sp-t">
+          <thead><tr><th>Rank</th><th>District</th><th>Division</th><th class="n">Villages</th><th class="n">Instalments at Finance</th><th class="n">Released (PKR)</th><th class="n">Transfers</th><th class="n">Drone villages</th><th class="n">Efficiency</th><th class="n">Score</th></tr></thead>
+          <tbody data-draw="geotable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 5 -->
+<section id="drone" class="sp-section" hidden>
+  <div class="sp-kpis">
+    <div class="sp-card sp-kpi"><div class="lab">Total drone villages</div><b class="val" data-draw="kv" data-source="kpi" data-field="DroneVillages">â€”</b><div class="sub"><span data-draw="kv" data-source="kpi" data-field="DroneLinked">â€”</span> matched to topography villages</div></div>
+    <div class="sp-card sp-kpi c-blue"><div class="lab">Total drone payment</div><b class="val" data-draw="kv" data-source="kpi" data-field="DronePayment" data-fmt="full">â€”</b><div class="sub">Drone sheet</div></div>
+    <div class="sp-card sp-kpi c-green"><div class="lab">Average payment per village</div><b class="val" data-draw="kv" data-source="kpi" data-field="DroneAvg" data-fmt="full">â€”</b><div class="sub">Flat rate in all records</div></div>
+    <div class="sp-card sp-kpi c-purple"><div class="lab">Districts with drone surveys</div><b class="val" data-draw="kv" data-source="kpi" data-field="DroneDistricts">â€”</b><div class="sub">Of six project districts</div></div>
+  </div>
+  <div class="sp-cols">
+    <div class="sp-card">
+      <h2>District-wise drone payments</h2>
+      <div class="sp-chart" data-draw="dronebars"></div>
+    </div>
+    <div class="sp-card">
+      <h2>Drone village listing</h2>
+      <p class="sp-note">Instalment stages come from the matching topography village. Click a matched row to open it in the village drill-through.</p>
+      <div class="sp-table-wrap">
+        <table class="sp-t">
+          <thead><tr><th>ID</th><th>District</th><th>Village</th><th class="n">Amount (PKR)</th><th>Topography ID</th><th>1st instalment</th><th>2nd instalment</th></tr></thead>
+          <tbody data-draw="dronetable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 6 -->
+<section id="risk" class="sp-section" hidden>
+  <div class="sp-kpis">
+    <div class="sp-card sp-kpi c-red"><div class="lab">Critical: both instalments at district</div><b class="val" data-draw="kv" data-source="kpi" data-field="Critical">â€”</b><div class="sub"><span data-draw="kv" data-source="kpi" data-field="ImmediateAction">â€”</span> villages with any instalment at district</div></div>
+    <div class="sp-card sp-kpi c-amber"><div class="lab">Awaiting 2nd instalment</div><b class="val" data-draw="kv" data-source="kpi" data-field="AwaitingInst2">â€”</b><div class="sub">2nd instalment not yet at Finance</div></div>
+    <div class="sp-card sp-kpi c-purple"><div class="lab">Status data checks</div><b class="val" data-draw="kv" data-source="kpi" data-field="DataCheck">â€”</b><div class="sub">2nd at Finance while 1st is not</div></div>
+    <div class="sp-card sp-kpi"><div class="lab">Instalments awaiting processing</div><b class="val" data-draw="kv" data-source="kpi" data-field="InstOutstanding">â€”</b><div class="sub">Not yet processed to Finance</div></div>
+  </div>
+  <div class="sp-cols">
+    <div class="sp-card">
+      <h2>Risk heat map</h2>
+      <p class="sp-note">Rows: 1st instalment stage. Columns: 2nd instalment stage. Colour shows the lower stage; darker means more villages. Click a cell to list its villages.</p>
+      <div class="sp-chart" data-draw="heatmap"></div>
+    </div>
+    <div class="sp-card">
+      <h2>Bottleneck analysis</h2>
+      <p class="sp-note">Instalments waiting at each stage. The longest bar is where work is accumulating.</p>
+      <div class="sp-legend"><span><i class="sw blue"></i>1st instalment</span><span><i class="sw teal"></i>2nd instalment</span></div>
+      <div class="sp-chart" data-draw="bottleneck"></div>
+    </div>
+  </div>
+  <div class="sp-card">
+    <h2>District payment risk</h2>
+    <p class="sp-note">Sorted by villages pending at district. Darker cells carry more risk. Days are counted from the latest bank transfer to today, as a proxy for payment delay. Click a district to filter.</p>
+    <div class="sp-table-wrap">
+      <table class="sp-t sp-heatgrid">
+        <thead><tr><th>District</th><th class="n">Villages pending at district</th><th class="n">Unreconciled (PKR)</th><th class="n">Variance</th><th class="n">Transfers with variance</th><th class="n">Days since last transfer</th><th>Last transfer</th><th class="n">Rank</th></tr></thead>
+        <tbody data-draw="distrisk"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="sp-card">
+    <div class="sp-flexhead"><h2>Priority action list</h2><button class="btn" type="button" data-csv="priority">Download CSV</button></div>
+    <p class="sp-note">Critical and High villages have an instalment stuck at district; Data check villages show the 2nd instalment ahead of the 1st and need their records verified. Click a row to drill through.</p>
+    <div class="sp-table-wrap">
+      <table class="sp-t">
+        <thead><tr><th>#</th><th>Risk</th><th>ID</th><th>Village</th><th>District</th><th>1st instalment</th><th>2nd instalment</th><th>Recommended action</th></tr></thead>
+        <tbody data-draw="priority"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<details class="sp-notes sp-card">
+  <summary>Definitions and data-quality notes (<span data-draw="kv" data-source="dq" data-field="Warnings">â€”</span> workbook checks)</summary>
+  <ul>
+    <li><b>Village stage</b> is the lower of the two instalment stages, in workflow order: Pending at District â†’ Submitted to Vendor â†’ In Process â†’ Processed to Finance.</li>
+    <li><b>Risk classes:</b> Critical = both instalments pending at district; High = one instalment pending at district; Data check = 2nd instalment at Finance while the 1st is not; Medium = with vendor or in process; Complete = both at Finance.</li>
+    <li><b>District performance score</b> = 60% Ã— payment efficiency + 40% Ã— amount released relative to the top district.</li>
+    <li><b>Villages without a district:</b> <span data-draw="kv" data-source="dq" data-field="NoDistrict">â€”</span>. Add a District column to the Topography sheet to show village counts by district.</li>
+    <li><b>Malformed transaction IDs:</b> <span data-draw="kv" data-source="dq" data-field="MalformedTID">â€”</span> bank records hold a date or time instead of a transaction ID.</li>
+    <li><b>Missing serial numbers in Bank Records:</b> <span data-draw="kv" data-source="dq" data-field="MissingSerials" data-fmt="text">â€”</span>.</li>
+    <li><b>Transfers with a variance:</b> <span data-draw="kv" data-source="dq" data-field="VarianceTransfers">â€”</span>.</li>
+    <li><b>Cleaning applied:</b> â€œsubmitted to Vendorâ€ spelling unified, â€œKashmorâ€ read as Kashmore, the Bank Records total row excluded, and a note embedded in one village name moved to its own field.</li>
+  </ul>
+  <h3 class="sp-warn-h">Checks on the latest workbook</h3>
+  <ul class="sp-warnings" data-draw="warnings"></ul>
+</details>
+</main>
+
+<footer class="site">
+  <span>HANDS Welfare Foundation Â· SPHF WASH Project Â· Source: <span data-asof>â€”</span></span>
+  <span class="no-print">Internal monitoring dashboard â€” not for public distribution</span>
+</footer>
+
+<script src="assets/vendor/d3.min.js"></script>
+<script src="assets/vendor/xlsx.mini.min.js"></script>
+<script src="config.js"></script>
+<script src="assets/js/loader.js"></script>
+<script src="assets/js/runtime.js"></script>
+<script src="assets/js/measures.js"></script>
+<script src="assets/js/charts.js"></script>
+</body>
+</html>
