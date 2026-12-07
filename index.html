@@ -46,7 +46,7 @@
 
 <p class="load-status is-loading" id="load-status" role="status">Loading the latest data from the Excel workbookâ€¦</p>
 
-<p class="sp-lede">All <b data-draw="kv" data-source="kpi" data-field="TopoDone">â€”</b> villages have completed topography survey, but only <b data-draw="kv" data-source="kpi" data-field="InstProcessed">â€”</b> of <b data-draw="kv" data-source="kpi" data-field="InstTotal">â€”</b> instalments (<b data-draw="kv" data-source="kpi" data-field="CompletionPct" data-fmt="pct">â€”</b>) have reached Finance; <b data-draw="kv" data-source="kpi" data-field="Released" data-fmt="pkr">â€”</b> has been released across <b data-draw="kv" data-source="kpi" data-field="Districts">â€”</b> districts.</p>
+<p class="sp-lede">All <b data-draw="kv" data-source="kpi" data-field="TopoDone">â€”</b> villages have completed topography survey, but only <b data-draw="kv" data-source="kpi" data-field="InstProcessed">â€”</b> of <b data-draw="kv" data-source="kpi" data-field="InstTotal">â€”</b> instalments (<b data-draw="kv" data-source="kpi" data-field="CompletionPct" data-fmt="pct">â€”</b>) have left the district; <b data-draw="kv" data-source="kpi" data-field="Released" data-fmt="pkr">â€”</b> has been released across <b data-draw="kv" data-source="kpi" data-field="Districts">â€”</b> districts.</p>
 
 <section class="sp-card sp-filterbar" id="filters" aria-label="Filters">
   <div class="sp-filters">
@@ -70,7 +70,7 @@
     <div class="sp-card sp-kpi c-green"><div class="lab">Topography surveys completed</div><b class="val" data-draw="kv" data-source="kpi" data-field="TopoDone">â€”</b><div class="sub"><span data-draw="kv" data-source="kpi" data-field="TopoPct" data-fmt="pct">â€”</span> of villages</div></div>
     <div class="sp-card sp-kpi c-red"><div class="lab">Villages pending at district</div><b class="val" data-draw="kv" data-source="kpi" data-field="VillagesPending">â€”</b><div class="sub">At least one instalment not yet sent to vendor</div></div>
     <div class="sp-card sp-kpi c-amber"><div class="lab">Villages with vendor</div><b class="val" data-draw="kv" data-source="kpi" data-field="VillagesAtVendor">â€”</b><div class="sub">Lowest stage: submitted to vendor Â· <span data-draw="kv" data-source="kpi" data-field="VillagesInProcess">â€”</span> more in process</div></div>
-    <div class="sp-card sp-kpi c-green"><div class="lab">Villages processed to Finance</div><b class="val" data-draw="kv" data-source="kpi" data-field="VillagesProcessed">â€”</b><div class="sub">Both instalments at Finance</div></div>
+    <div class="sp-card sp-kpi c-green"><div class="lab">Villages with all instalments acted upon</div><b class="val" data-draw="kv" data-source="kpi" data-field="VillagesProcessed">â€”</b><div class="sub">Both instalments at Finance</div></div>
     <div class="sp-card sp-kpi c-blue"><div class="lab">Total payments released</div><b class="val" data-draw="kv" data-source="kpi" data-field="Released" data-fmt="pkr">â€”</b><div class="sub"><span data-draw="kv" data-source="kpi" data-field="Transactions">â€”</span> bank transfers</div></div>
     <div class="sp-card sp-kpi"><div class="lab">Drone surveys</div><b class="val" data-draw="kv" data-source="kpi" data-field="DroneVillages">â€”</b><div class="sub"><span data-draw="kv" data-source="kpi" data-field="DronePayment" data-fmt="pkr">â€”</span> paid</div></div>
     <div class="sp-card sp-kpi c-purple"><div class="lab">Districts covered</div><b class="val" data-draw="kv" data-source="kpi" data-field="Districts">â€”</b><div class="sub">With payment or drone records</div></div>
@@ -78,10 +78,10 @@
   <div class="sp-cols">
     <div class="sp-card">
       <h2>Progress</h2>
-      <p class="sp-note">Survey completion counts villages marked Done. Instalment completion counts instalments (two per village) that have reached Finance.</p>
+      <p class="sp-note">Survey completion counts villages marked Done. Instalment completion counts instalments (two per village) that have left the district.</p>
       <div class="sp-gauges">
         <div><div class="sp-gauge" data-draw="gauge" data-source="kpi" data-field="TopoPct" aria-label="Topography survey completion"></div><div class="cap">Topography survey completion</div></div>
-        <div><div class="sp-gauge" data-draw="gauge" data-source="kpi" data-field="CompletionPct" aria-label="Instalments processed to Finance"></div><div class="cap">Instalments processed to Finance</div></div>
+        <div><div class="sp-gauge" data-draw="gauge" data-source="kpi" data-field="CompletionPct" aria-label="Instalments processed to Finance"></div><div class="cap">Instalments acted upon (not pending)</div></div>
       </div>
     </div>
     <div class="sp-card">
@@ -108,7 +108,7 @@
         <li><b>Longest gap since last transfer:</b> <b data-draw="kv" data-source="insights" data-field="StaleDistrict" data-fmt="text">â€”</b> (<span data-draw="kv" data-source="insights" data-field="StaleDays" data-fmt="days">â€”</span> as of today).</li>
         <li><b>Villages requiring immediate action:</b> <b data-draw="kv" data-source="insights" data-field="Immediate">â€”</b> with an instalment stuck at district, plus <b data-draw="kv" data-source="insights" data-field="DataCheck">â€”</b> whose 2nd instalment is recorded ahead of the 1st.</li>
         <li><b>Completed vs not yet completed:</b> <b data-draw="kv" data-source="insights" data-field="Completed">â€”</b> villages fully processed to Finance; <b data-draw="kv" data-source="insights" data-field="NotCompleted">â€”</b> still open.</li>
-        <li><b>Processing efficiency:</b> <b data-draw="kv" data-source="insights" data-field="Completion" data-fmt="pct">â€”</b> of instalments have reached Finance. The main bottleneck is <b data-draw="kv" data-source="insights" data-field="Bottleneck" data-fmt="text">â€”</b>, holding <span data-draw="kv" data-source="insights" data-field="BottleneckShare" data-fmt="pct">â€”</span> of instalments.</li>
+        <li><b>Processing efficiency:</b> <b data-draw="kv" data-source="insights" data-field="Completion" data-fmt="pct">â€”</b> of instalments have left the district. The main bottleneck is <b data-draw="kv" data-source="insights" data-field="Bottleneck" data-fmt="text">â€”</b>, holding <span data-draw="kv" data-source="insights" data-field="BottleneckShare" data-fmt="pct">â€”</span> of instalments.</li>
       </ul>
     </div>
   </div>
