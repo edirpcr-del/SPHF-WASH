@@ -1,4 +1,4 @@
-ï»¿// Visuals, controls and page behaviour
+// Visuals, controls and page behaviour
 const F = {};
 F.short = (v) => { v = +v || 0; const a = Math.abs(v); return a >= 1e6 ? d3.format('.2f')(Math.round(v / 1e4) / 100) + 'M' : a >= 1e3 ? d3.format('.0f')(v / 1e3) + 'K' : d3.format(',')(Math.round(v)); };
 F.pkr = (v) => 'PKR ' + F.short(v);
@@ -6,9 +6,9 @@ F.full = (v) => 'PKR ' + d3.format(',')(Math.round(+v || 0));
 F.pct = (v) => d3.format('.1f')(+v || 0) + '%';
 F.int = (v) => d3.format(',')(Math.round(+v || 0));
 F.month = (k) => d3.utcFormat('%b %Y')(new Date(k + '-01T00:00:00Z'));
-F.date = (s) => s ? d3.utcFormat('%d %b %Y')(new Date(String(s).slice(0, 10) + 'T00:00:00Z')) : 'â€”€';
+F.date = (s) => s ? d3.utcFormat('%d %b %Y')(new Date(String(s).slice(0, 10) + 'T00:00:00Z')) : 'â€”ï¿½ï¿½';
 function fmt(v, k) {
-  if (v == null || v === '') return 'â€”€';
+  if (v == null || v === '') return 'â€”ï¿½ï¿½';
   switch (k) { case 'pkr': return F.pkr(v); case 'full': return F.full(v); case 'pct': return F.pct(v); case 'text': return String(v);
     case 'days': return F.int(v) + ' days'; case 'date': return F.date(v); case 'score': return d3.format('.1f')(+v); default: return F.int(v); }
 }
@@ -34,7 +34,7 @@ function tip(el) {
   };
 }
 function textW(svg, s, cls) { const t = svg.append('text').attr('class', cls || 'sp-lbl').text(s); const w = t.node().getComputedTextLength(); t.remove(); return w; }
-const clip = (s, w) => { const n = Math.floor(w / 6.5); return s.length > n ? (n > 3 ? s.slice(0, n - 1) + 'â€”¦' : '') : s; };
+const clip = (s, w) => { const n = Math.floor(w / 6.5); return s.length > n ? (n > 3 ? s.slice(0, n - 1) + 'â€”ï¿½' : '') : s; };
 const chip = (txt, cls) => { const s = document.createElement('span'); s.className = 'chip ' + cls; s.textContent = txt; return s; };
 const stageCls = (s) => 's' + SP.STAGES.indexOf(s);
 const riskCls = (r) => 'r-' + String(r).replace(' ', '');
@@ -98,11 +98,11 @@ function lineChart(el, rows, o) {
 // ---------- values, gauges, filters
 dash.draw('kv', (el) => {
   const s = dash.data(el.dataset.source);
-  if (s.status !== 'ok') { el.textContent = 'â€”€'; return; }
+  if (s.status !== 'ok') { el.textContent = 'â€”ï¿½ï¿½'; return; }
   let row;
   if (el.dataset.where) { const [k, v] = el.dataset.where.split('='); row = s.data.find((r) => String(r[k]) === v); }
   else row = s.data[+(el.dataset.row || 0)];
-  el.textContent = row ? fmt(row[el.dataset.field], el.dataset.fmt) : 'â€”€';
+  el.textContent = row ? fmt(row[el.dataset.field], el.dataset.fmt) : 'â€”ï¿½ï¿½';
 });
 dash.draw('gauge', (el) => {
   if (!gate(el, [el.dataset.source])) return;
@@ -137,10 +137,10 @@ dash.draw('active', (el) => {
   const p = P();
   const on = Object.keys(PARAM_LABEL).filter((k) => p[k]);
   el.replaceChildren();
-  if (!on.length) { const s = document.createElement('span'); s.className = 'sp-note'; s.textContent = 'No filters applied â€”€ showing the full portfolio. Click any bar, slice, bubble or cell to cross-filter.'; el.append(s); return; }
+  if (!on.length) { const s = document.createElement('span'); s.className = 'sp-note'; s.textContent = 'No filters applied â€”ï¿½ï¿½ showing the full portfolio. Click any bar, slice, bubble or cell to cross-filter.'; el.append(s); return; }
   on.forEach((k) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sp-chip-btn';
-    let v = String(p[k]); if (k === 'month') v = F.month(v); if (k === 'cell') v = v.replace('|', ' â€”€™ '); if (k === 'anom') v = 'yes';
+    let v = String(p[k]); if (k === 'month') v = F.month(v); if (k === 'cell') v = v.replace('|', ' â€”ï¿½ï¿½ '); if (k === 'anom') v = 'yes';
     b.textContent = PARAM_LABEL[k] + ': ' + v + '  Ã¢Å“â€¢'; b.setAttribute('aria-label', 'Clear ' + PARAM_LABEL[k]);
     b.addEventListener('click', () => dash.setParams({[k]: null}));
     el.append(b);
@@ -214,7 +214,7 @@ dash.draw('vdetail', (el) => {
   const h = document.createElement('h3'); h.textContent = r.Village; el.append(h);
   const dl = document.createElement('dl');
   const drone = dash.data('drone').data.find((d) => d.LinkedTopoVillage === r.VillageID);
-  const items = [['Village ID', r.VillageID], ['District', r.District], ['Topography survey', r.TopoStatus], ['1st instalment', chip(r.Inst1, stageCls(r.Inst1))], ['2nd instalment', chip(r.Inst2, stageCls(r.Inst2))], ['Risk class', chip(r.Risk, riskCls(r.Risk))], ['Recommended action', r.Action], ['Drone survey', drone ? drone.District + ' â€”€ ' + F.full(drone.Amount) + ' (' + drone.DroneID + ')' : 'None recorded']];
+  const items = [['Village ID', r.VillageID], ['District', r.District], ['Topography survey', r.TopoStatus], ['1st instalment', chip(r.Inst1, stageCls(r.Inst1))], ['2nd instalment', chip(r.Inst2, stageCls(r.Inst2))], ['Risk class', chip(r.Risk, riskCls(r.Risk))], ['Recommended action', r.Action], ['Drone survey', drone ? drone.District + ' â€”ï¿½ï¿½ ' + F.full(drone.Amount) + ' (' + drone.DroneID + ')' : 'None recorded']];
   if (r.Note) items.push(['Note in source', r.Note]);
   items.forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); if (v instanceof Node) dd.append(v); else dd.textContent = v; dl.append(dt, dd); });
   el.append(dl);
@@ -243,9 +243,9 @@ dash.draw('treemap', (el) => {
   const T = tip(el), sel = P().vendor;
   const vs = svg.selectAll('g.v').data(root.children).join('g').attr('class', 'v').style('opacity', (d) => sel && d.data.name !== sel ? 0.35 : 1).style('cursor', 'pointer').on('click', (e, d) => toggle('vendor', d.data.name));
   vs.append('rect').attr('x', (d) => d.x0).attr('y', (d) => d.y0).attr('width', (d) => d.x1 - d.x0).attr('height', (d) => d.y1 - d.y0).attr('rx', 4).style('fill', 'var(--color-bg)').style('stroke', (d) => vc(d.data.name));
-  vs.append('text').attr('class', 'sp-tm-h').attr('x', (d) => d.x0 + 6).attr('y', (d) => d.y0 + 15).text((d) => clip(d.data.name + ' Â·Â· ' + F.pkr(d.value), d.x1 - d.x0 - 10));
+  vs.append('text').attr('class', 'sp-tm-h').attr('x', (d) => d.x0 + 6).attr('y', (d) => d.y0 + 15).text((d) => clip(d.data.name + ' Â· ' + F.pkr(d.value), d.x1 - d.x0 - 10));
   const lf = vs.selectAll('g.l').data((d) => d.leaves()).join('g').attr('class', 'l')
-    .on('pointermove', (e, d) => T.show(e, [d.data.name + ' â€”€ ' + d.data.vendor, F.full(d.value), d.data.n + ' transfers', 'Click to filter by vendor'])).on('pointerleave', () => T.hide());
+    .on('pointermove', (e, d) => T.show(e, [d.data.name + ' â€”ï¿½ï¿½ ' + d.data.vendor, F.full(d.value), d.data.n + ' transfers', 'Click to filter by vendor'])).on('pointerleave', () => T.hide());
   lf.append('rect').attr('x', (d) => d.x0).attr('y', (d) => d.y0).attr('width', (d) => Math.max(0, d.x1 - d.x0)).attr('height', (d) => Math.max(0, d.y1 - d.y0)).attr('rx', 3).style('fill', (d) => vc(d.data.vendor)).style('opacity', 0.88);
   lf.append('text').attr('class', 'sp-tm-l').attr('x', (d) => d.x0 + 5).attr('y', (d) => d.y0 + 14).text((d) => (d.x1 - d.x0 > 46 && d.y1 - d.y0 > 18) ? clip(d.data.name, d.x1 - d.x0 - 8) : '');
   lf.append('text').attr('class', 'sp-tm-l').attr('x', (d) => d.x0 + 5).attr('y', (d) => d.y0 + 28).text((d) => (d.x1 - d.x0 > 46 && d.y1 - d.y0 > 34) ? F.short(d.value) : '');
@@ -261,7 +261,7 @@ dash.draw('paytable', (tb) => {
   rows.forEach((r) => {
     const tr = document.createElement('tr');
     if (+r.Difference > 0) tr.className = 'anom' + (+r.VariancePct >= 5 ? ' hi' : '');
-    tr.append(td(r.PaymentID), td(F.date(r.PaymentDate)), td(r.District), td(r.Vendor), td(F.int(r.DistrictAmount), 'n'), td(F.int(r.VendorAmount), 'n'), td(F.int(r.Difference), 'n'), td(F.pct(r.VariancePct), 'n'), td(String(r.TransactionID)), td(r.Anomaly + (r.TIDQuality !== 'Valid' ? ' Â·Â· ID malformed' : '')));
+    tr.append(td(r.PaymentID), td(F.date(r.PaymentDate)), td(r.District), td(r.Vendor), td(F.int(r.DistrictAmount), 'n'), td(F.int(r.VendorAmount), 'n'), td(F.int(r.Difference), 'n'), td(F.pct(r.VariancePct), 'n'), td(String(r.TransactionID)), td(r.Anomaly + (r.TIDQuality !== 'Valid' ? ' Â· ID malformed' : '')));
     tb.append(tr);
   });
   if (!rows.length) noRows(tb, 10, 'No payment records match the current filters.');
@@ -299,7 +299,7 @@ dash.draw('geotable', (tb) => {
   const sel = P().district;
   dash.data('by_district').data.forEach((r) => {
     const tr = document.createElement('tr'); tr.className = 'click' + (sel === r.District ? ' is-sel' : '');
-    tr.append(td('#' + r.Rank), td(r.District), td(r.Division), td(r.Villages == null ? 'â€”€' : F.int(r.Villages), 'n'), td(r.InstCompletion == null ? 'â€”€' : F.pct(r.InstCompletion), 'n'), td(F.int(r.Released), 'n'), td(F.int(r.Transactions), 'n'), td(F.int(r.DroneVillages), 'n'), td(F.pct(r.Efficiency), 'n'), td(d3.format('.1f')(r.Score), 'n'));
+    tr.append(td('#' + r.Rank), td(r.District), td(r.Division), td(r.Villages == null ? 'â€”ï¿½ï¿½' : F.int(r.Villages), 'n'), td(r.InstCompletion == null ? 'â€”ï¿½ï¿½' : F.pct(r.InstCompletion), 'n'), td(F.int(r.Released), 'n'), td(F.int(r.Transactions), 'n'), td(F.int(r.DroneVillages), 'n'), td(F.pct(r.Efficiency), 'n'), td(d3.format('.1f')(r.Score), 'n'));
     tr.addEventListener('click', () => toggle('district', r.District));
     tb.append(tr);
   });
@@ -319,7 +319,7 @@ dash.draw('dronetable', (tb) => {
   rows.forEach((r) => {
     const v = topo.find((x) => x.VillageID === r.LinkedTopoVillage);
     const tr = document.createElement('tr');
-    tr.append(td(r.DroneID), td(r.District), td(r.Village), td(F.int(r.Amount), 'n'), td(r.LinkedTopoVillage || 'No match'), td(v ? chip(v.Inst1, stageCls(v.Inst1)) : 'â€”€'), td(v ? chip(v.Inst2, stageCls(v.Inst2)) : 'â€”€'));
+    tr.append(td(r.DroneID), td(r.District), td(r.Village), td(F.int(r.Amount), 'n'), td(r.LinkedTopoVillage || 'No match'), td(v ? chip(v.Inst1, stageCls(v.Inst1)) : 'â€”ï¿½ï¿½'), td(v ? chip(v.Inst2, stageCls(v.Inst2)) : 'â€”ï¿½ï¿½'));
     if (v) { tr.className = 'click'; tr.addEventListener('click', () => { dash.setParams({village: v.VillageID}); openTab('topography'); }); }
     tb.append(tr);
   });
@@ -361,7 +361,7 @@ dash.draw('distrisk', (tb) => {
   const heat = (v, text, m) => { const c = td(text, 'n hc'); const a = Math.round(Math.min(1, (v || 0) / m) * 60); c.style.background = `color-mix(in srgb, var(--sp-red) ${a}%, transparent)`; return c; };
   rows.forEach((r) => {
     const tr = document.createElement('tr'); tr.className = 'click' + (P().district === r.District ? ' is-sel' : '');
-    tr.append(td(r.District), heat(r.VillagesPending, r.VillagesPending == null ? 'â€”€' : F.int(r.VillagesPending), mx.p), heat(r.Difference, F.int(r.Difference), mx.d), heat(r.VariancePct, F.pct(r.VariancePct), mx.v), heat(r.AnomalousTransfers, F.int(r.AnomalousTransfers), mx.a), heat(r.DaysSinceLast, r.DaysSinceLast == null ? 'â€”€' : F.int(r.DaysSinceLast), mx.s), td(F.date(r.LastPayment)), td('#' + r.Rank, 'n'));
+    tr.append(td(r.District), heat(r.VillagesPending, r.VillagesPending == null ? 'â€”ï¿½ï¿½' : F.int(r.VillagesPending), mx.p), heat(r.Difference, F.int(r.Difference), mx.d), heat(r.VariancePct, F.pct(r.VariancePct), mx.v), heat(r.AnomalousTransfers, F.int(r.AnomalousTransfers), mx.a), heat(r.DaysSinceLast, r.DaysSinceLast == null ? 'â€”ï¿½ï¿½' : F.int(r.DaysSinceLast), mx.s), td(F.date(r.LastPayment)), td('#' + r.Rank, 'n'));
     tr.addEventListener('click', () => toggle('district', r.District));
     tb.append(tr);
   });
@@ -432,7 +432,7 @@ dash.draw('warnings', (ul) => {
   const w = dash.data('warnings').data;
   if (!w.length) { const li = document.createElement('li'); li.textContent = 'No problems found when reading the workbook.'; ul.append(li); return; }
   w.slice(0, 50).forEach((x) => { const li = document.createElement('li'); li.textContent = x.Warning; ul.append(li); });
-  if (w.length > 50) { const li = document.createElement('li'); li.textContent = 'â€”¦ and ' + (w.length - 50) + ' more.'; ul.append(li); }
+  if (w.length > 50) { const li = document.createElement('li'); li.textContent = 'â€”ï¿½ and ' + (w.length - 50) + ' more.'; ul.append(li); }
 });
 
 // village progress by district (needs a District column in the Topography sheet)
@@ -451,7 +451,7 @@ dash.draw('distprogress', (el) => {
   const T = tip(el), sel = P().district;
   const g = svg.selectAll('g.d').data(rows).join('g').attr('class', 'd').attr('transform', (r, i) => `translate(0,${i * (bh + gap)})`).style('cursor', 'pointer')
     .style('opacity', (r) => sel && r.District !== sel ? 0.35 : 1)
-    .on('pointermove', (e, r) => T.show(e, [r.District + ' â€”€ ' + r.Villages + ' villages', ...keys.map(([k, n]) => n + ': ' + r[k]), 'Instalments at Finance: ' + F.pct(r.InstCompletion), 'Click to filter'])).on('pointerleave', () => T.hide())
+    .on('pointermove', (e, r) => T.show(e, [r.District + ' â€”ï¿½ï¿½ ' + r.Villages + ' villages', ...keys.map(([k, n]) => n + ': ' + r[k]), 'Instalments at Finance: ' + F.pct(r.InstCompletion), 'Click to filter'])).on('pointerleave', () => T.hide())
     .on('click', (e, r) => toggle('district', r.District));
   g.append('text').attr('class', 'sp-lbl').attr('x', lw - 8).attr('y', bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.District);
   g.each(function (r) {
