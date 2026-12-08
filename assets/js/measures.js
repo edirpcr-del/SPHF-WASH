@@ -95,12 +95,20 @@ dash.calc('by_district', {
         VariancePct: rel ? dif / rel * 100 : 0, Efficiency: rel ? ven / rel * 100 : 0, Transactions: bb.length,
         AnomalousTransfers: bb.filter((r) => +r.Difference > 0).length,
         DroneVillages: dd.length, DronePayment: d3.sum(dd, (r) => +r.Amount), LastPayment: last,
-        Villages: SP.hasDistrict ? t.filter((r) => r.District === g.District).length : null,
-        VillagesAtFinance: SP.hasDistrict ? t.filter((r) => r.District === g.District && SP.overall(r) === STAGES[3]).length : null,
-        VillagesPending: SP.hasDistrict ? t.filter((r) => r.District === g.District && SP.overall(r) === STAGES[0]).length : null,
-        AtVendor: SP.hasDistrict ? t.filter((r) => r.District === g.District && SP.overall(r) === STAGES[1]).length : null,
-        InProcess: SP.hasDistrict ? t.filter((r) => r.District === g.District && SP.overall(r) === STAGES[2]).length : null,
-        InstCompletion: SP.hasDistrict ? (() => { const v = t.filter((r) => r.District === g.District); return v.length ? d3.sum(v, (r) => (+r.Inst1Stage === 3) + (+r.Inst2Stage === 3)) / (v.length * 2) * 100 : 0; })() : null,
+        ...(SP.hasDistrict ? (() => {
+          const v = t.filter((r) => r.District === g.District);
+          const counts = { 'Pending at District': 0, 'Submitted to Vendor': 0, 'In Process': 0, 'Processed to Finance': 0 };
+          let done = 0;
+          v.forEach((r) => { counts[SP.overall(r)]++; done += (+r.Inst1Stage === 3) + (+r.Inst2Stage === 3); });
+          return {
+            Villages: v.length,
+            VillagesAtFinance: counts['Processed to Finance'],
+            VillagesPending: counts['Pending at District'],
+            AtVendor: counts['Submitted to Vendor'],
+            InProcess: counts['In Process'],
+            InstCompletion: v.length ? done / (v.length * 2) * 100 : 0
+          };
+        })() : { Villages: null, VillagesAtFinance: null, VillagesPending: null, AtVendor: null, InProcess: null, InstCompletion: null }),
         DaysSinceLast: last ? Math.round((today - new Date(last + 'T00:00:00Z')) / 864e5) : null};
     });
     const mx = d3.max(rows, (r) => r.Released) || 1;
