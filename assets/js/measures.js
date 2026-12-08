@@ -157,17 +157,17 @@ dash.calc('insights', {
     const open = funnel.filter((r) => r.Stage !== 'Processed to Finance');
     const bn = [...open].sort((a, b) => b.Instalments - a.Instalments)[0] || {};
     const k = kpi[0] || {};
-    return [{Best: best.District || 'â€”', BestScore: best.Score || 0, BestReleased: best.Released || 0,
+    return [{Best: best.District || '—��', BestScore: best.Score || 0, BestReleased: best.Released || 0,
       TopDiffDistrict: dif.Difference > 0 ? dif.District : 'None', TopDiff: dif.Difference || 0,
-      StaleDistrict: stale.District || 'â€”', StaleDays: stale.DaysSinceLast ?? 0,
-      Bottleneck: bn.Stage || 'â€”', BottleneckShare: bn.Share || 0,
+      StaleDistrict: stale.District || '—��', StaleDays: stale.DaysSinceLast ?? 0,
+      Bottleneck: bn.Stage || '—��', BottleneckShare: bn.Share || 0,
       Completed: k.VillagesProcessed || 0, NotCompleted: (k.TotalVillages || 0) - (k.VillagesProcessed || 0),
       Immediate: k.ImmediateAction || 0, DataCheck: k.DataCheck || 0, Completion: k.CompletionPct || 0,
-      Fastest: SP.hasDistrict ? (([...byDistrict].filter((r) => r.Villages).sort((a, b) => b.InstCompletion - a.InstCompletion)[0]) || {}).District || 'â€”' : 'â€”',
+      Fastest: SP.hasDistrict ? (([...byDistrict].filter((r) => r.Villages).sort((a, b) => b.InstCompletion - a.InstCompletion)[0]) || {}).District || '—��' : '—��',
       FastestPct: SP.hasDistrict ? (([...byDistrict].filter((r) => r.Villages).sort((a, b) => b.InstCompletion - a.InstCompletion)[0]) || {}).InstCompletion || 0 : 0,
-      Slowest: SP.hasDistrict ? (([...byDistrict].filter((r) => r.Villages).sort((a, b) => a.InstCompletion - b.InstCompletion)[0]) || {}).District || 'â€”' : 'â€”',
+      Slowest: SP.hasDistrict ? (([...byDistrict].filter((r) => r.Villages).sort((a, b) => a.InstCompletion - b.InstCompletion)[0]) || {}).District || '—��' : '—��',
       SlowestPct: SP.hasDistrict ? (([...byDistrict].filter((r) => r.Villages).sort((a, b) => a.InstCompletion - b.InstCompletion)[0]) || {}).InstCompletion || 0 : 0,
-      MostPending: SP.hasDistrict ? (([...byDistrict].filter((r) => r.VillagesPending).sort((a, b) => b.VillagesPending - a.VillagesPending)[0]) || {}).District || 'None' : 'â€”',
+      MostPending: SP.hasDistrict ? (([...byDistrict].filter((r) => r.VillagesPending).sort((a, b) => b.VillagesPending - a.VillagesPending)[0]) || {}).District || 'None' : '—��',
       MostPendingN: SP.hasDistrict ? (([...byDistrict].sort((a, b) => b.VillagesPending - a.VillagesPending)[0]) || {}).VillagesPending || 0 : 0}];
   },
 });
